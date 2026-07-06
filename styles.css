@@ -1,26 +1,53 @@
+/* 0. GOOGLE FONTS & DESIGN VARIABLES */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    /* Light Mode Variables */
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #000000;
+    --secondary-text: #666666;
+    --card-bg: #ffffff;
+    --input-bg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Dark Mode Variables */
+        --bg-color: #121212;
+        --text-color: #e0e0e0;
+        --border-color: #e0e0e0;
+        --secondary-text: #a0a0a0;
+        --card-bg: #1e1e1e;
+        --input-bg: #1d1d1d;
+    }
+}
+
 /* 1. GLOBAL STYLES & RESET */
 html {
-    scrollbar-gutter: stable; /* Fixes browser layout shift between short and long pages */
+    scrollbar-gutter: stable;
+    background-color: var(--bg-color);
 }
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 body {
     max-width: 1000px;
     margin: 0 auto;
     padding: 40px 20px;
-    background-color: #ffffff;
-    color: #000000;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid #000000;
+    border-top: 1px solid var(--border-color);
     margin: 30px 0;
 }
 
@@ -39,13 +66,13 @@ header {
 
 nav a {
     text-decoration: none;
-    color: #000000;
+    color: var(--text-color);
     margin: 0 5px;
     font-size: 1rem;
 }
 
 .nav-divider {
-    color: #000000;
+    color: var(--text-color);
 }
 
 /* 3. HERO SECTION */
@@ -59,6 +86,10 @@ nav a {
     margin-bottom: 10px;
 }
 
+#hero p {
+    color: var(--secondary-text);
+}
+
 /* 4. HOMEPAGE GRID & REVIEWS (DESKTOP) */
 #homepage-grid {
     display: flex;
@@ -70,8 +101,8 @@ nav a {
 }
 
 #homepage-grid #experience {
-    border-left: 1px solid #000000;
-    border-right: 1px solid #000000;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
     padding: 0 20px;
 }
 
@@ -98,9 +129,10 @@ nav a {
 
 .review-card {
     flex: 1;
-    border: 1px solid #000000;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
     padding: 20px;
-    background-color: #ffffff;
+    background-color: var(--card-bg);
 }
 
 .review-card p {
@@ -111,10 +143,10 @@ nav a {
 .review-card cite {
     display: block;
     font-style: normal;
-    color: #666666;
+    color: var(--secondary-text);
 }
 
-/* SUB-PAGES LAYOUT & FORM (Articles, Projects, Contact) */
+/* 5. SUB-PAGES LAYOUT & FORM */
 .sub-page-main {
     width: 100%;
     margin-top: 10px;
@@ -156,17 +188,19 @@ form input[type="email"],
 form textarea {
     width: 100%;
     padding: 10px;
-    border: 2px solid #000000;
+    border: 2px solid var(--border-color);
     border-radius: 6px;
     font-size: 1rem;
+    background-color: var(--input-bg);
+    color: var(--text-color);
 }
 
 form button {
     align-self: flex-start;
     padding: 10px 20px;
-    background-color: #ffffff;
-    color: #000000;
-    border: 2px solid #000000;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
     border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
@@ -175,6 +209,7 @@ form button {
 footer {
     text-align: center;
     padding: 20px 0;
+    color: var(--secondary-text);
 }
 
 /* 6. GLOBAL MOBILE RESPONSIVENESS (< 768px) */
@@ -223,7 +258,7 @@ footer {
         margin-left: -20px !important;
         margin-right: -20px !important;
         padding-bottom: 6px !important;
-        border-bottom: 1px solid #000000 !important;
+        border-bottom: 1px solid var(--border-color) !important;
         margin-bottom: 15px !important;
     }
 
@@ -238,13 +273,14 @@ footer {
         margin-left: -20px !important;
         margin-right: -20px !important;
         padding: 15px 20px;
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid var(--border-color);
         margin-bottom: 0;
     }
 
     #projects-list li a {
         display: block;
         width: 100%;
+        color: var(--text-color);
     }
 
     /* Experience Item Edge-To-Edge Stack */
@@ -253,7 +289,7 @@ footer {
         margin-left: -20px !important;
         margin-right: -20px !important;
         padding: 15px 20px;
-        border-bottom: 1px solid #000000;
+        border-bottom: 1px solid var(--border-color);
     }
 
     /* Education Clean Formatting (Dashes, No Lines) */
