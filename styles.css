@@ -1,0 +1,300 @@
+/* 1. GLOBAL STYLES & RESET */
+html {
+    scrollbar-gutter: stable; /* Fixes browser layout shift between short and long pages */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #000000;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+/* 2. HEADER & NAVIGATION */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #000000;
+    margin: 0 5px;
+    font-size: 1rem;
+}
+
+.nav-divider {
+    color: #000000;
+}
+
+/* 3. HERO SECTION */
+#hero {
+    text-align: center;
+    padding: 60px 0;
+}
+
+#hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* 4. HOMEPAGE GRID & REVIEWS (DESKTOP) */
+#homepage-grid {
+    display: flex;
+    gap: 20px;
+}
+
+#homepage-grid section {
+    flex: 1;
+}
+
+#homepage-grid #experience {
+    border-left: 1px solid #000000;
+    border-right: 1px solid #000000;
+    padding: 0 20px;
+}
+
+#homepage-grid ul {
+    list-style-position: inside;
+}
+
+#homepage-grid li {
+    margin-bottom: 10px;
+}
+
+#experience article {
+    margin-bottom: 20px;
+}
+
+#experience article:last-child {
+    margin-bottom: 0;
+}
+
+.review-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.review-card {
+    flex: 1;
+    border: 1px solid #000000;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.review-card p {
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.review-card cite {
+    display: block;
+    font-style: normal;
+    color: #666666;
+}
+
+/* SUB-PAGES LAYOUT & FORM (Articles, Projects, Contact) */
+.sub-page-main {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.sub-page-main p, 
+form {
+    max-width: 600px;
+    width: 100%;
+}
+
+.sub-page-main h2 {
+    margin-bottom: 20px;
+}
+
+.sub-page-main article, 
+.sub-page-main aside {
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+form label {
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+form button {
+    align-self: flex-start;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* 6. GLOBAL MOBILE RESPONSIVENESS (< 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 20px;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    hr {
+        margin: 20px -20px !important;
+        width: calc(100% + 40px) !important;
+    }
+
+    /* Homepage Grid Restructuring */
+    #homepage-grid {
+        flex-direction: column !important;
+        gap: 40px;
+    }
+
+    #homepage-grid section,
+    #homepage-grid #experience {
+        border: none !important;
+        padding: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Headings with Full-Width Line Underneath */
+    #homepage-grid h2,
+    #reviews h2 {
+        text-align: center !important;
+        width: calc(100% + 40px) !important;
+        margin-left: -20px !important;
+        margin-right: -20px !important;
+        padding-bottom: 6px !important;
+        border-bottom: 1px solid #000000 !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* Projects Item Edge-To-Edge Stack */
+    #projects-list ul {
+        list-style-type: none;
+        padding-left: 0;
+    }
+
+    #projects-list li {
+        width: calc(100% + 40px) !important;
+        margin-left: -20px !important;
+        margin-right: -20px !important;
+        padding: 15px 20px;
+        border-bottom: 1px solid #000000;
+        margin-bottom: 0;
+    }
+
+    #projects-list li a {
+        display: block;
+        width: 100%;
+    }
+
+    /* Experience Item Edge-To-Edge Stack */
+    #experience article {
+        width: calc(100% + 40px) !important;
+        margin-left: -20px !important;
+        margin-right: -20px !important;
+        padding: 15px 20px;
+        border-bottom: 1px solid #000000;
+    }
+
+    /* Education Clean Formatting (Dashes, No Lines) */
+    #education h3 {
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+
+    #education p {
+        margin-bottom: 12px;
+    }
+
+    #education ul {
+        list-style-type: none;
+        padding-left: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    #education li {
+        border-bottom: none !important;
+        padding-left: 15px !important;
+        position: relative;
+    }
+
+    #education li::before {
+        content: "-";
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-weight: bold;
+    }
+
+    /* Review Cards Stack */
+    .review-cards {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .review-card {
+        width: 100%;
+    }
+}
